@@ -1,0 +1,39 @@
+# Render "Blueprint": tells Render how to run CV Bot.
+# Render dashboard -> New -> Blueprint -> pick the cv-bot repo.
+# Values marked sync: false are secrets; Render asks you to paste them.
+services:
+  - type: web
+    name: cv-bot
+    runtime: node
+    plan: free          # change to "starter" for an always-on bot (no sleeping)
+    region: frankfurt   # closest Render region to South Africa
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # WhatsApp (Meta)
+      - key: META_ACCESS_TOKEN
+        sync: false
+      - key: META_PHONE_NUMBER_ID
+        sync: false
+      - key: META_VERIFY_TOKEN
+        value: cvbot-verify
+      - key: META_APP_SECRET
+        sync: false
+      # Database (Supabase)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      # AI (optional until you add credit)
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-haiku-5-5
+      # Payments
+      - key: PAYMENT_MODE
+        value: mock
+      - key: CV_PRICE
+        value: "25.00"
