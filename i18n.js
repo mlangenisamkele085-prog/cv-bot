@@ -73,7 +73,6 @@ const S = {
     welcome:
       "👋 Hi! I'm *CV Bot*, founded by {founder}. I'll ask you a few short questions and turn your answers into a professional CV (PDF).\n\n" +
       'It takes about 5–10 minutes. Just type your answers in your own words.\n\n' +
-      '🚧 Please note: CV Bot is still a *working prototype*. We are busy improving it, so more changes are on the way.\n\n' +
       '🔒 Your details are only used to make your CV. They are deleted automatically after 6 months, or reply *DELETE* at any time to erase everything.\n\n' +
       'Reply *YES* to start.',
     langSet: "Great, we'll continue in English. 👍",
@@ -192,7 +191,6 @@ const S = {
     welcome:
       '👋 Sawubona! NginguCV Bot, owasungulwa ngu-{founder}. Ngizokubuza imibuzo emifushane bese ngiguqula izimpendulo zakho zibe yi-CV esezingeni (PDF).\n\n' +
       'Kuthatha cishe imizuzu emi-5 kuya kwe-10. Vele ubhale izimpendulo zakho ngamazwi akho.\n\n' +
-      '🚧 Qaphela: I-CV Bot isewu-*prototype* (isahlolwa). Sisayithuthukisa, ngakho kuzoba nezinguquko ezengeziwe.\n\n' +
       '🔒 Imininingwane yakho isetshenziselwa ukwenza i-CV yakho kuphela. Isuswa ngokuzenzakalelayo emva kwezinyanga eziyi-6, noma phendula ngo-*DELETE* noma nini ukuze kususwe konke.\n\n' +
       '📄 I-CV yakho izobhalwa ngesiNgisi, ngoba abaqashi bayidinga kanjalo.\n\n' +
       'Phendula ngo-*YEBO* ukuze siqale.',
@@ -313,7 +311,6 @@ const S = {
     welcome:
       '👋 Molo! NdinguCV Bot, owasekwa ngu-{founder}. Ndiza kukubuza imibuzo emifutshane ndize ndiguqule iimpendulo zakho zibe yi-CV esemgangathweni (PDF).\n\n' +
       'Kuthatha malunga nemizuzu emi-5 ukuya kwe-10. Bhala nje iimpendulo zakho ngamazwi akho.\n\n' +
-      '🚧 Qaphela: I-CV Bot isengu-*prototype* (isavavanywa). Sisayiphucula, ngoko kuza kubakho utshintsho olungakumbi.\n\n' +
       '🔒 Iinkcukacha zakho zisetyenziselwa ukwenza i-CV yakho kuphela. Zicinywa ngokuzenzekelayo emva kweenyanga ezi-6, okanye uphendule ngo-*DELETE* nangaliphi na ixesha ukuze kucinywe yonke into.\n\n' +
       '📄 I-CV yakho iza kubhalwa ngesiNgesi, kuba abaqeshi bayifuna njalo.\n\n' +
       'Phendula ngo-*EWE* ukuze siqale.',
@@ -434,7 +431,6 @@ const S = {
     welcome:
       '👋 Dumela! Ke *CV Bot*, e thehilweng ke {founder}. Ke tla o botsa dipotso tse kgutshwane, ebe ke fetola dikarabo tsa hao hore e be CV ya maemo a hodimo (PDF).\n\n' +
       'Ho nka metsotso e ka bang 5 ho isa ho 10. Ngola feela dikarabo tsa hao ka mantswe a hao.\n\n' +
-      '🚧 Ela hloko: CV Bot e sa ntse e le *prototype* (e sa ntse e lekwa). Re sa ntse re e ntlafatsa, kahoo ho tla ba le diphetoho tse ding.\n\n' +
       '🔒 Dintlha tsa hao di sebediswa feela ho etsa CV ya hao. Di hlakolwa ka bo tsona ka mora dikgwedi tse 6, kapa o arabe ka *DELETE* nako efe kapa efe ho hlakola tsohle.\n\n' +
       '📄 CV ya hao e tla ngolwa ka Senyesemane, hobane bahiri ba e batla jwalo.\n\n' +
       'Araba ka *E* hore re qale.',
