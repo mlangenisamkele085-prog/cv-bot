@@ -35,6 +35,8 @@ function helpReply(L) {
 // English and local words both work, whatever language was chosen.
 const isYes = (t) => is(t, 'yes', 'y', 'yebo', 'ewe', 'e', 'ee', 'ja', 'ok', 'okay', '1');
 const isNo = (t) => is(t, 'no', 'n', 'cha', 'hayi', 'tjhe', 'che', 'aowa', 'nee', '2');
+// "no" as a word only (in menus, "2" is a menu number, not "no")
+const isNoWord = (t) => is(t, 'no', 'n', 'cha', 'hayi', 'tjhe', 'che', 'aowa', 'nee');
 const isSkip = (t) => is(t, 'skip', 'none', 'no', '-', 'n/a', 'dlula', 'tsiba', 'feta', 'cha', 'hayi', 'tjhe', 'akukho', 'ha ho');
 
 export const FOUNDER = 'Samkele Mlangeni';
@@ -64,6 +66,39 @@ function checkAnswer(text, { optional = false, max = 1200 } = {}) {
   if (words.length && words.every(isGibberishWord)) return 'notClear';
   return 'ok';
 }
+
+// ---------- Commands in every language (they work whatever language the chat is in) ----------
+const CMD = {
+  delete: ['delete', 'delete my data', 'delete everything', 'erase', 'remove my data',
+    'susa', 'susa konke', 'susa imininingwane yami', 'cisha', 'cima', 'cima konke', 'cima yonke into', 'cima iinkcukacha zam',
+    'hlakola', 'hlakola tsohle', 'hlakola dintlha tsa ka', 'skrap', 'vee uit', 'verwyder'],
+  language: ['language', 'lang', 'languages', 'change language', 'languages menu',
+    'ulimi', 'shintsha ulimi', 'izilimi', 'ulwimi', 'tshintsha ulwimi', 'iilwimi', 'puo', 'fetola puo', 'dipuo', 'taal', 'verander taal'],
+  help: ['help', 'menu', 'options', 'commands', 'what can you do',
+    'usizo', 'siza', 'ngisize', 'ngicela usizo', 'okukhethwayo', 'uncedo', 'ncedisa', 'ndincede', 'iinketho',
+    'thuso', 'nthuse', 'ke kopa thuso', 'dikgetho', 'hulp', 'help my'],
+  about: ['about', 'founder', 'who made you', 'who are you', 'who owns you', 'what is cv bot', 'about cv bot',
+    'ungubani', 'ungubani wena', 'ubani okwenzile', 'mayelana', 'mayelana ne cv bot',
+    'ungubani na', 'ngubani okwenzileyo', 'malunga', 'malunga ne cv bot',
+    'o mang', 'o mang wena', 'ke mang ya o entseng', 'mabapi', 'mabapi le cv bot', 'oor', 'oor cv bot', 'wie is jy'],
+  cv: ['cv', 'pdf', 'pay', 'link', 'my cv', 'send cv', 'send my cv', 'get cv', 'download',
+    'i-cv', 'icv', 'i-cv yami', 'thumela i-cv', 'khokha', 'i-cv yam', 'thumela i-cv yam', 'hlawula',
+    'cv ya ka', 'romela cv', 'romela cv ya ka', 'lefa', 'my cv asseblief', 'betaal'],
+  edit: ['edit', 'change', 'fix', 'correct', 'update', 'change my cv', 'edit my cv',
+    'lungisa', 'shintsha', 'guqula', 'lungisa i-cv', 'shintsha i-cv', 'tshintsha', 'hlela', 'lungisa i-cv yam',
+    'fetola', 'lokisa', 'fetola cv', 'lokisa cv', 'verander', 'wysig', 'regmaak'],
+  letter: ['letter', 'cover letter', 'motivational letter', 'application letter',
+    'incwadi', 'incwadi yesicelo', 'ileta', 'ileta yesicelo', 'leta', 'lengolo', 'lengolo la kopo', 'brief', 'aansoekbrief', 'dekbrief'],
+  job: ['job', 'new job', 'other job', 'another job', 'different job', 'new version',
+    'umsebenzi', 'omunye umsebenzi', 'umsebenzi omusha', 'msebenzi', 'omnye umsebenzi', 'umsebenzi omtsha',
+    'mosebetsi', 'mosebetsi o mong', 'mosebetsi o motjha', 'werk', 'ander werk'],
+  done: ['done', 'finish', 'finished', 'ready', 'complete', 'thats all',
+    'qedile', 'ngiqedile', 'sengiqedile', 'kuphelile', 'gqibile', 'ndigqibile', 'sendigqibile', 'kugqityiwe',
+    'qetile', 'ke qetile', 'ke feditse', 'ho phethehile', 'klaar', 'ek is klaar'],
+  cancel: ['cancel', 'back', 'go back', 'stop', 'never mind',
+    'khansela', 'yeka', 'musa', 'buyela emuva', 'rhoxisa', 'yeka', 'buyela umva', 'hlakola taelo', 'emisa', 'kgutlela morao', 'kanselleer', 'terug'],
+};
+const cmd = (name, t) => is(t, ...CMD[name]);
 
 // RESTART in any language, whatever language the chat is in.
 // (A bare "qala" is NOT included: it means "start" and is used to begin the interview.)
@@ -164,7 +199,7 @@ export async function handleMessage(userId, rawText, { channel = 'web' } = {}) {
   const L = lang(s);
 
   // Global commands (English keywords work in every language)
-  if (is(text, 'delete', 'delete my data')) {
+  if (cmd('delete', text)) {
     await deleteSession(userId);
     return [{ text: t(L, 'deleted') }];
   }
@@ -178,16 +213,16 @@ export async function handleMessage(userId, rawText, { channel = 'web' } = {}) {
     await updateSession(s);
     return [{ text: LANGUAGE_MENU }];
   }
-  if (is(text, 'language', 'lang', 'ulimi', 'ulwimi', 'puo', 'languages menu')) {
+  if (cmd('language', text)) {
     if (s.step !== 'language') s.resumeStep = s.step;
     s.step = 'language';
     await updateSession(s);
     return [{ text: LANGUAGE_MENU }];
   }
-  if (is(text, 'help', 'menu', 'options', 'usizo', 'uncedo', 'thuso', 'okukhethwayo', 'iinketho', 'dikgetho')) return [helpReply(L)];
-  if (is(text, 'about', 'founder', 'who made you')) return [{ text: t(L, 'about', { founder: FOUNDER }) }];
+  if (cmd('help', text)) return [helpReply(L)];
+  if (cmd('about', text)) return [{ text: t(L, 'about', { founder: FOUNDER }) }];
 
-  if (is(text, 'edit', 'change', 'fix', 'lungisa', 'shintsha', 'tshintsha', 'fetola', 'lokisa')) {
+  if (cmd('edit', text)) {
     if (s.step === 'done') {
       if (changeWindow(s) === 'expired') {
         const r = expiredReply(s);
@@ -204,7 +239,7 @@ export async function handleMessage(userId, rawText, { channel = 'web' } = {}) {
   }
 
   // Menu commands that only make sense once the CV exists (tapped too early from the HELP menu).
-  if (is(text, 'cv', 'job', 'letter') && !['done', 'start', 'language', 'consent', 'editMenu'].includes(s.step)) {
+  if ((cmd('cv', text) || cmd('job', text) || cmd('letter', text)) && !['done', 'start', 'language', 'consent', 'editMenu'].includes(s.step)) {
     const q = currentQuestion(s);
     return [{ text: t(L, 'afterCv') + (q ? '\n\n' + q : '') }];
   }
@@ -315,8 +350,7 @@ async function step(s, text, channel) {
 
     case 'editMenu': {
       // DONE (or CANCEL after something was already changed): build the updated CV now.
-      if (is(text, 'done', 'finish', 'finished', 'ready', 'qedile', 'ngiqedile', 'gqibile', 'ndigqibile', 'qetile', 'ke qetile') ||
-          (s.editChanged && is(text, 'cancel', 'back', 'no', 'cha', 'hayi', 'tjhe'))) {
+      if (cmd('done', text) || (s.editChanged && (cmd('cancel', text) || isNoWord(text)))) {
         if (s.editChanged) {
           delete s.editChanged;
           return finish(s);
@@ -324,7 +358,7 @@ async function step(s, text, channel) {
         s.step = 'done';
         return say('editCancelled');
       }
-      if (is(text, 'cancel', 'back', 'no', 'cha', 'hayi', 'tjhe')) {
+      if (cmd('cancel', text) || isNoWord(text)) {
         s.step = 'done';
         return say('editCancelled');
       }
@@ -644,12 +678,12 @@ async function step(s, text, channel) {
     }
 
     case 'done':
-      if (is(text, 'cv', 'pdf', 'pay', 'link')) return paymentReply(s);
-      if (is(text, 'job', 'new job', 'other job', 'another job', 'umsebenzi', 'msebenzi', 'mosebetsi')) {
+      if (cmd('cv', text)) return paymentReply(s);
+      if (cmd('job', text)) {
         if (changeWindow(s) === 'expired') return expiredReply(s);
         return ask('jobTarget');
       }
-      if (is(text, 'letter', 'cover letter', 'motivational letter', 'incwadi', 'ileta', 'leta', 'lengolo')) {
+      if (cmd('letter', text)) {
         if (!s.paid && config.paymentMode !== 'free') return [{ text: t(L, 'letterPayFirst') }, ...paymentReply(s)];
         if (changeWindow(s) === 'expired') return expiredReply(s);
         return ask('letterJob');
