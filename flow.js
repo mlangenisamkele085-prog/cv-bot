@@ -65,6 +65,21 @@ function checkAnswer(text, { optional = false, max = 1200 } = {}) {
   return 'ok';
 }
 
+// RESTART in any language, whatever language the chat is in.
+// (A bare "qala" is NOT included: it means "start" and is used to begin the interview.)
+const isRestart = (t) =>
+  is(t,
+    // English
+    'restart', 'start over', 'start again', 'begin again', 'new', 'new cv', 'reset', 'redo', 'start afresh', 'from the beginning',
+    // isiZulu
+    'qala kabusha', 'qala futhi', 'phinda uqale', 'ngiqala kabusha', 'ngifuna ukuqala kabusha', 'qalisa kabusha', 'buyela ekuqaleni', 'kabusha',
+    // isiXhosa
+    'qala kwakhona', 'qalisa kwakhona', 'phinda uqalise', 'ndiqala kwakhona', 'ndifuna ukuqala kwakhona', 'buyela ekuqaleni', 'kwakhona',
+    // Sesotho
+    'qala hape', 'qala botjha', 'qala bocha', 'qala ka botjha', 'simolla hape', 'qalella hape', 'ke batla ho qala hape', 'botjha',
+    // Afrikaans (common in SA chats)
+    'begin weer', 'herbegin', 'begin oor');
+
 // "ANY" in each language = a general CV for any kind of job.
 const isAnyJob = (t) =>
   is(t, 'any', 'anything', 'any job', 'general', 'general cv', 'all', '0', 'noma yini', 'noma yimuphi', 'nanoma yini',
@@ -156,7 +171,7 @@ export async function handleMessage(userId, rawText, { channel = 'web' } = {}) {
 
   // Testing mode: while the bot is switched off, only testers can use it (DELETE above always works).
   if (!(await allowedToUse(userId))) return [{ text: t(L, 'closed') }];
-  if (is(text, 'restart', 'start over', 'new')) {
+  if (isRestart(text)) {
     s = await resetSession(userId);
     s.channel = channel;
     s.step = 'language';

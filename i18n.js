@@ -71,7 +71,7 @@ const S = {
     jobTip: '💡 Applying for a *different kind of job*? Reply *JOB* any time and I\'ll make a version of your CV for that job. No need to answer everything again.',
     rewriting: '⏳ Rewriting your CV for this job…',
     welcome:
-      "👋 Hi! I'm *CV Bot*, founded by {founder}. I'll ask you a few short questions and turn your answers into a professional CV (PDF).\n\n" +
+      "👋 Hi! I'm *CV Bot*. I'll ask you a few short questions and turn your answers into a professional CV (PDF).\n\n" +
       'It takes about 5–10 minutes. Just type your answers in your own words.\n\n' +
       '🔒 Your details are only used to make your CV. They are deleted automatically after 6 months, or reply *DELETE* at any time to erase everything.\n\n' +
       'Reply *YES* to start.',
@@ -189,7 +189,7 @@ const S = {
     jobTip: '💡 Ufaka isicelo *somsebenzi ohlukile*? Phendula ngo-*JOB* noma nini, ngizokwenzela i-CV efanele lowo msebenzi. Awudingi ukuphendula yonke imibuzo futhi.',
     rewriting: '⏳ Ngibhala kabusha i-CV yakho yalo msebenzi…',
     welcome:
-      '👋 Sawubona! NginguCV Bot, owasungulwa ngu-{founder}. Ngizokubuza imibuzo emifushane bese ngiguqula izimpendulo zakho zibe yi-CV esezingeni (PDF).\n\n' +
+      '👋 Sawubona! NginguCV Bot. Ngizokubuza imibuzo emifushane bese ngiguqula izimpendulo zakho zibe yi-CV esezingeni (PDF).\n\n' +
       'Kuthatha cishe imizuzu emi-5 kuya kwe-10. Vele ubhale izimpendulo zakho ngamazwi akho.\n\n' +
       '🔒 Imininingwane yakho isetshenziselwa ukwenza i-CV yakho kuphela. Isuswa ngokuzenzakalelayo emva kwezinyanga eziyi-6, noma phendula ngo-*DELETE* noma nini ukuze kususwe konke.\n\n' +
       '📄 I-CV yakho izobhalwa ngesiNgisi, ngoba abaqashi bayidinga kanjalo.\n\n' +
@@ -309,7 +309,7 @@ const S = {
     jobTip: '💡 Ufaka isicelo *somsebenzi owahlukileyo*? Phendula ngo-*JOB* nanini na, ndiza kukwenzela i-CV elungele loo msebenzi. Akunyanzelekanga ukuba uphendule yonke imibuzo kwakhona.',
     rewriting: '⏳ Ndibhala kwakhona i-CV yakho yalo msebenzi…',
     welcome:
-      '👋 Molo! NdinguCV Bot, owasekwa ngu-{founder}. Ndiza kukubuza imibuzo emifutshane ndize ndiguqule iimpendulo zakho zibe yi-CV esemgangathweni (PDF).\n\n' +
+      '👋 Molo! NdinguCV Bot. Ndiza kukubuza imibuzo emifutshane ndize ndiguqule iimpendulo zakho zibe yi-CV esemgangathweni (PDF).\n\n' +
       'Kuthatha malunga nemizuzu emi-5 ukuya kwe-10. Bhala nje iimpendulo zakho ngamazwi akho.\n\n' +
       '🔒 Iinkcukacha zakho zisetyenziselwa ukwenza i-CV yakho kuphela. Zicinywa ngokuzenzekelayo emva kweenyanga ezi-6, okanye uphendule ngo-*DELETE* nangaliphi na ixesha ukuze kucinywe yonke into.\n\n' +
       '📄 I-CV yakho iza kubhalwa ngesiNgesi, kuba abaqeshi bayifuna njalo.\n\n' +
@@ -429,7 +429,7 @@ const S = {
     jobTip: '💡 O etsa kopo ya *mosebetsi o fapaneng*? Araba ka *JOB* nako efe kapa efe, ke tla o etsetsa CV e lokelang mosebetsi oo. Ha o hloke ho araba dipotso tsohle hape.',
     rewriting: '⏳ Ke ngola CV ya hao botjha bakeng sa mosebetsi ona…',
     welcome:
-      '👋 Dumela! Ke *CV Bot*, e thehilweng ke {founder}. Ke tla o botsa dipotso tse kgutshwane, ebe ke fetola dikarabo tsa hao hore e be CV ya maemo a hodimo (PDF).\n\n' +
+      '👋 Dumela! Ke *CV Bot*. Ke tla o botsa dipotso tse kgutshwane, ebe ke fetola dikarabo tsa hao hore e be CV ya maemo a hodimo (PDF).\n\n' +
       'Ho nka metsotso e ka bang 5 ho isa ho 10. Ngola feela dikarabo tsa hao ka mantswe a hao.\n\n' +
       '🔒 Dintlha tsa hao di sebediswa feela ho etsa CV ya hao. Di hlakolwa ka bo tsona ka mora dikgwedi tse 6, kapa o arabe ka *DELETE* nako efe kapa efe ho hlakola tsohle.\n\n' +
       '📄 CV ya hao e tla ngolwa ka Senyesemane, hobane bahiri ba e batla jwalo.\n\n' +
