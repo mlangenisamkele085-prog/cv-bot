@@ -7,7 +7,7 @@
 import crypto from 'node:crypto';
 import { config } from './config.js';
 import { loadSession, getSession, updateSession, findByRefCode } from './store.js';
-import { normalNumber, SETTINGS_ID } from './settings.js';
+import { normalNumber, SETTINGS_ID, bump } from './settings.js';
 
 const P = () => config.prices;
 const money = (n) => Number(n).toFixed(2).replace(/\.00$/, '');
@@ -63,6 +63,7 @@ export async function applyInvite(s, code) {
   settings.refUsed.push(h);
   await updateSession(settings);
   s.referredBy = owner.userId;
+  bump({ invited: 1 });
   return String(owner.data?.name || '').split(' ')[0] || 'a friend';
 }
 
@@ -71,6 +72,7 @@ export async function creditInviter(s) {
   if (!config.referrals || !s.referredBy || s.referralCounted) return null;
   const owner = await loadSession(s.referredBy);
   s.referralCounted = true;
+  bump({ invitedPaid: 1 });
   if (!owner) return null;
   owner.referralsPaid = (owner.referralsPaid || 0) + 1;
   const vars = { ...priceVars(owner), friend: String(s.data?.name || '').split(' ')[0] || 'A friend', count: Math.min(owner.referralsPaid, P().needed) };

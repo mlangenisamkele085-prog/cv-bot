@@ -4,7 +4,7 @@ import { getSession, loadSession, updateSession, resetSession, deleteSession } f
 import { polishCv, writeLetter } from './ai.js';
 import { paymentReply, payLinkReply } from './payments.js';
 import { config } from './config.js';
-import { allowedToUse } from './settings.js';
+import { allowedToUse, bump } from './settings.js';
 import { priceVars, ensureCode, inviteLink, parseInvite, applyInvite } from './referrals.js';
 import { t, LANGUAGE_MENU, EDUCATION_LABELS, EDIT_LABELS, parseLanguage } from './i18n.js';
 
@@ -36,6 +36,22 @@ function helpReply(L) {
 // English and local words both work, whatever language was chosen.
 const isYes = (t) => is(t, 'yes', 'y', 'yebo', 'ewe', 'e', 'ee', 'ja', 'ok', 'okay', '1');
 const isNo = (t) => is(t, 'no', 'n', 'cha', 'hayi', 'tjhe', 'che', 'aowa', 'nee', '2');
+// Leading "yes"/"ok" in any language, as in "yes code 10" or "yebo, Soweto": dropped before saving.
+const LEAD_YES = /^(?:yes|yebo|ewe|e|ee|ja|jaa|yeah|yep|yup|sure|ok|okay|of course|definitely)\b[\s,.!:;-]+(?=\S)/i;
+const stripLead = (t) => String(t || '').replace(LEAD_YES, '').trim();
+// "no I don't have", "cha angina", "none at the moment" -> treated as SKIP on optional questions.
+const NEG_START = /^(?:no|nope|none|nothing|nah|cha|hayi|tjhe|aowa|nee|geen|akukho|ayikho|ha ho)\b/i;
+const NEG_PHRASE = /(don'?t have|do not have|haven'?t|never had|not yet|anginayo|angina|andinayo|andina|ha ke na|ha ke so|ha ho)/i;
+const isNoneAnswer = (t) => {
+  const x = String(t || '').trim();
+  return (NEG_START.test(x) && x.length <= 60 && !/@|\d{3,}/.test(x)) || (NEG_PHRASE.test(x) && x.length <= 60 && !/\d/.test(x));
+};
+// Questions where people type their own words (the leading "yes" is removed there).
+const FREE_TEXT_STEPS = new Set(['email', 'nationality', 'nationalityOther', 'idNumber', 'idOther', 'location', 'target', 'eduSchool', 'eduSchoolNext',
+  'subjects', 'expRole', 'expRoleNext', 'expWhere', 'expDuties', 'skills', 'achievements', 'certificates', 'interests', 'languages',
+  'licence', 'availability', 'references', 'jobTarget', 'letterJob', 'letterAd']);
+const OPTIONAL_STEPS = new Set(['email', 'idNumber', 'idOther', 'subjects', 'achievements', 'certificates', 'interests', 'references']);
+
 // "no" as a word only (in menus, "2" is a menu number, not "no")
 const isNoWord = (t) => is(t, 'no', 'n', 'cha', 'hayi', 'tjhe', 'che', 'aowa', 'nee');
 const isSkip = (t) => is(t, 'skip', 'none', 'no', '-', 'n/a', 'dlula', 'tsiba', 'feta', 'cha', 'hayi', 'tjhe', 'akukho', 'ha ho');
@@ -201,6 +217,10 @@ export async function handleMessage(userId, rawText, { channel = 'web' } = {}) {
   let s = getSession(userId);
   s.channel = channel;
   const L = lang(s);
+  if (!s.counted && s.step === 'start') {
+    s.counted = true; // counted once in the running totals, even if they DELETE later
+    bump({ started: 1 });
+  }
 
   // Global commands (English keywords work in every language)
   if (cmd('delete', text)) {
@@ -236,7 +256,7 @@ export async function handleMessage(userId, rawText, { channel = 'web' } = {}) {
   }
   if (isRestart(text)) {
     // A fresh CV, but keep the invite code, friends count and any credit (so shared links keep working).
-    const keep = Object.fromEntries(['refCode', 'referralsPaid', 'credit', 'rewardAsCredit', 'referredBy', 'referralCounted', 'lang'].filter((k) => s[k] !== undefined).map((k) => [k, s[k]]));
+    const keep = Object.fromEntries(['refCode', 'referralsPaid', 'credit', 'rewardAsCredit', 'referredBy', 'referralCounted', 'lang', 'counted'].filter((k) => s[k] !== undefined).map((k) => [k, s[k]]));
     s = await resetSession(userId);
     Object.assign(s, keep);
     s.channel = channel;
@@ -331,6 +351,10 @@ function currentQuestion(s) {
 }
 
 async function step(s, text, channel) {
+  if (FREE_TEXT_STEPS.has(s.step)) {
+    text = stripLead(text);
+    if (OPTIONAL_STEPS.has(s.step) && isNoneAnswer(text)) text = 'skip';
+  }
   const d = s.data;
   d.experience ||= [];
   d.education ||= [];
@@ -467,8 +491,8 @@ async function step(s, text, channel) {
 
     case 'email':
       if (isSkip(text)) d.email = '';
-      else if (!/^\S+@\S+\.\S+$/.test(text)) return say('badEmail');
-      else d.email = text.toLowerCase();
+      else if (!/\S+@\S+\.\S+/.test(text)) return say('badEmail');
+      else d.email = text.match(/[^\s,;:<>()]+@[^\s,;:<>()]+\.[^\s,;:<>().]+/)[0].toLowerCase();
       return ask('nationality');
 
     case 'nationality':
@@ -541,6 +565,7 @@ async function step(s, text, channel) {
       const letter = await writeLetter(s.cv, job, isSkip(text) ? '' : text);
       s.letter = letter;
       s.letterCount = (s.letterCount || 0) + 1;
+      if (s.counted) bump({ letters: 1 });
       const body = [letter.salutation + ',', ...letter.paragraphs, letter.closing + ',', d.name].join('\n\n');
       return [
         { text: t(L, 'letterReady', { job: letter.job_title || job }), letter: true },
@@ -670,9 +695,16 @@ async function step(s, text, channel) {
     }
 
     case 'licence':
-      if (!(isNo(text) || isSkip(text)) && !/\b(code\s*)?(1|2|3|8|10|14|a1?|b|c1?|eb|ec1?)\b|learner/i.test(text)) return [{ text: t(L, 'badLicence') }];
+      if (isNoneAnswer(text)) text = 'no';
+      if (!(isNo(text) || isSkip(text)) && !formatLicence(text)) return [{ text: t(L, 'badLicence') }];
       d.licence = isNo(text) || isSkip(text) ? '' : formatLicence(text);
       d.pdp = '';
+      // Already said it in the answer ("code 10 with PDP"), or a learner's licence (no PDP possible): don't ask again.
+      if (d.licence && /\bpdp\b|professional driving/i.test(text) && !/\b(no|without|not|cha|hayi|tjhe)\b[^,]*pdp/i.test(text)) {
+        d.pdp = 'yes';
+        return ask('transport');
+      }
+      if (/^Learner/.test(d.licence)) return ask('transport');
       return ask(needsPdpQuestion(d.licence) ? 'pdp' : 'transport');
 
     case 'pdp':
@@ -734,6 +766,7 @@ async function finish(s) {
   delete s.editChanged;
   const cv = await polishCv({ ...s.data, lang: s.lang });
   s.cv = cv; // the PDF is drawn from this whenever it's downloaded
+  if (s.counted) bump(s.firstCvAt ? { versions: 1 } : { cvs: 1 });
   s.firstCvAt ||= new Date().toISOString(); // for the owner's stats page
   s.cvCount = (s.cvCount || 0) + 1;
 
@@ -773,10 +806,19 @@ function isSouthAfrican(text) {
 }
 
 // "code 10" / "c1" / "10" -> "Code 10"
+// "yes code 10", "I have code 14", "khodi 8", "EB", "learners code 8" -> "Code 10", "Code 14", "Code 8", "Code EB",
+// "Learner's licence (Code 8)". Returns '' if no real licence code is in the answer.
 function formatLicence(t) {
-  const x = t.trim();
-  if (/^\d{1,2}$/.test(x)) return `Code ${x}`;
-  return x.replace(/^code\s*/i, 'Code ').replace(/\b(c1|ec1|ec|eb|c|b|a1|a)\b/gi, (m) => m.toUpperCase());
+  const x = String(t || '').toLowerCase();
+  const codes = [];
+  for (const m of x.matchAll(/\b(ec1|ec|eb|c1|a1|code\s*[abc]|[abc](?=\s*(?:licen|code|$)))\b|\b(14|10|8|3|2|1)\b/g)) {
+    const c = (m[1] || m[2]).replace(/^code\s*/, '').toUpperCase();
+    if (!codes.includes(c)) codes.push(c);
+  }
+  const learner = /learner|leaner|lerner/.test(x);
+  if (!codes.length) return learner ? "Learner's licence" : '';
+  const list = codes.map((c) => `Code ${c}`).join(', ');
+  return learner ? `Learner's licence (${list})` : list;
 }
 
 // A PDP is needed to drive professionally with Code 10 (C1) and heavier licences.

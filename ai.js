@@ -16,6 +16,8 @@ Language:
 - Keep phone numbers and emails exactly as given.
 
 Spelling and nonsense:
+- Ignore filler at the start of answers such as "yes", "yebo", "ewe", "ok": "yes code 10" means "Code 10",
+  "yebo, Soweto" means "Soweto". Never write words like "Yes" or "No" into the CV.
 - Fix every spelling, grammar and capitalisation mistake in what you write.
 - Proper names: correct obvious misspellings of well-known South African companies, places, schools, colleges and
   qualifications (e.g. "shop rite" -> "Shoprite", "pick and pay" / "pnp" -> "Pick n Pay", "joburg" -> "Johannesburg",

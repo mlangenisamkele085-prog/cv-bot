@@ -5,7 +5,8 @@ import { config } from './config.js';
 import { handleMessage } from './flow.js';
 import { t } from './i18n.js';
 import { priceFor, creditInviter } from './referrals.js';
-import { loadByToken, peekSession, updateSession, storageName, purgeOldSessions } from './store.js';
+import { loadByToken, peekSession, updateSession, storageName, purgeOldSessions, listSessions } from './store.js';
+import { bump, seedTotals } from './settings.js';
 import { renderPdf, renderLetterPdf } from './pdf.js';
 import { adminPage, setProfilePhoto, setProfileText, aiTestPage, switchPage } from './admin.js';
 import { pdfUrl, verifyPayfastItn } from './payments.js';
@@ -109,6 +110,7 @@ async function markPaid(s) {
   if (s.paid && s.paidAt && Date.now() - new Date(s.paidAt).getTime() < FREE_DAYS * 864e5 && !s.renewing) return;
   s.paidAmount = Number(priceFor(s)); // what they were charged (R30, R25, or less with credit)
   s.totalPaid = (s.totalPaid || 0) + s.paidAmount;
+  bump({ paid: 1, revenue: s.paidAmount });
   if (s.credit) s.credit = 0; // a referral credit is used up by this payment
   s.paid = true;
   s.paidAt = new Date().toISOString();
@@ -222,6 +224,7 @@ h1{color:#1F4E79}.btn{display:inline-block;background:#25D366;color:#fff;padding
 // POPIA: remove chats that have been inactive for 6 months, at start-up and then daily.
 async function runPurge() {
   try {
+    await seedTotals(await listSessions()); // once: start the never-go-down totals from existing chats
     const n = await purgeOldSessions(180);
     if (n) console.log(`POPIA clean-up: deleted ${n} inactive chat(s) older than 6 months`);
   } catch (err) {

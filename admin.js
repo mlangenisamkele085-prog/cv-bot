@@ -53,10 +53,19 @@ export async function adminPage(req, res) {
     versions: finished.reduce((n, s) => n + Math.max(0, (s.cvCount || 1) - 1), 0),
     active24: all.filter((s) => since(s.updatedAt, 1)).length,
   };
+  // Headline numbers come from the running totals, which never go down when someone deletes their data.
+  const { getTotals } = await import('./settings.js');
+  const T = await getTotals();
+  stat.stored = stat.users;
+  stat.users = Math.max(T.started || 0, stat.users);
+  stat.cvs = Math.max(T.cvs || 0, stat.cvs);
+  stat.paid = Math.max(T.paid || 0, stat.paid);
+  stat.letters = Math.max(T.letters || 0, stat.letters);
+  stat.versions = Math.max(T.versions || 0, stat.versions);
+  stat.invited = Math.max(T.invited || 0, all.filter((s) => s.referredBy).length);
+  stat.invitedPaid = Math.max(T.invitedPaid || 0, all.filter((s) => s.referralCounted).length);
   stat.rate = stat.users ? Math.round((stat.cvs / stat.users) * 100) : 0;
-  stat.revenue = all.reduce((n, s) => n + (s.totalPaid || (s.paid ? Number(config.price) : 0)), 0).toFixed(2);
-  stat.invited = all.filter((s) => s.referredBy).length;
-  stat.invitedPaid = all.filter((s) => s.referralCounted).length;
+  stat.revenue = Math.max(T.revenue || 0, all.reduce((n, s) => n + (s.totalPaid || 0), 0)).toFixed(2);
 
   const count = (list, f) => list.reduce((m, s) => ((m[f(s)] = (m[f(s)] || 0) + 1), m), {});
   const byLang = count(all, (s) => LANG[s.lang] || 'Not chosen yet');
@@ -94,7 +103,7 @@ ${card('Active last 24h', stat.active24)}
 <h2>Language chosen</h2><table>${table(byLang)}</table>
 <h2>Where unfinished people stopped</h2><table>${table(stuck)}</table>
 <h2>Recent activity</h2><table><tr><td><b>Number</b></td><td><b>Name</b></td><td><b>Stage</b></td><td><b>Last message</b></td></tr>${recent || '<tr><td>No one yet</td></tr>'}</table>
-<p class="note">Numbers are partly hidden for privacy. People who replied DELETE, or were inactive for 6 months, are no longer counted.</p>
+<p class="note">The big numbers are all-time totals: they never go down, even when someone replies DELETE. "Today / this week", languages and recent activity only include chats still saved (${stat.stored} right now). Phone numbers are partly hidden for privacy.</p>
 </main></body></html>`);
 }
 
