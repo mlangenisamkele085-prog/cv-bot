@@ -77,7 +77,7 @@ export async function adminPage(req, res) {
 
   const card = (label, value, sub = '') => `<div class="card"><div class="v">${value}</div><div class="l">${label}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
   res.set('Cache-Control', 'no-store').send(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>CV Bot – Stats</title><style>
+<meta name="robots" content="noindex"><title>CVuma – Stats</title><style>
 body{font-family:system-ui,sans-serif;margin:0;background:#F1F4F8;color:#1F2328}
 header{background:#1F3A5F;color:#fff;padding:18px 20px;border-bottom:4px solid #E8A317}
 header h1{margin:0;font-size:20px}header p{margin:4px 0 0;color:#DCE4EE;font-size:13px}
@@ -89,7 +89,7 @@ h2{font-size:15px;color:#1F3A5F;margin:22px 0 8px;text-transform:uppercase;lette
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:14px}
 td{padding:8px 12px;border-bottom:1px solid #EEF1F5}.n{text-align:right;font-weight:600}
 .note{font-size:12px;color:#5B6573;margin-top:16px}</style></head><body>
-<header><h1>CV Bot – Stats</h1><p>Updated ${esc(when(new Date().toISOString()))} · refresh the page for the latest numbers</p></header><main>
+<header><h1>CVuma – Stats</h1><p>Updated ${esc(when(new Date().toISOString()))} · refresh the page for the latest numbers</p></header><main>
 <div class="grid">
 ${card('People who messaged', stat.users, `+${stat.newToday} today · +${stat.new7} this week`)}
 ${card('CVs finished', stat.cvs, `+${stat.cvsToday} today · +${stat.cvs7} this week`)}
@@ -152,7 +152,7 @@ export async function setProfilePhoto(req, res) {
 export const PROFILE = {
   about: 'Your professional CV on WhatsApp. English, isiZulu, isiXhosa, Sesotho. Send HI to start.',
   description:
-    'CV Bot helps South African job seekers create a professional one-page CV right here on WhatsApp. ' +
+    'CVuma helps South African job seekers create a professional one-page CV right here on WhatsApp. ' +
     'Answer a few short questions in English, isiZulu, isiXhosa or Sesotho and get a polished CV in English, ' +
     'plus cover letters for the jobs you apply for. Founded by Samkele Mlangeni. Send HI to start.',
   vertical: 'PROF_SERVICES',
@@ -249,7 +249,7 @@ export async function aiTestPage(req, res) {
 <p><b>References:</b> ${esc((cv.references || []).map((r) => [r.name, r.relationship, r.phone, r.email].filter(Boolean).join(', ')).join(' | ') || 'Available on request')}</p></section>`);
   }
   lastAiTestHtml = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>CV Bot – AI check</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px;color:#1F2328}
+<title>CVuma – AI check</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px;color:#1F2328}
 h1{color:#1F3A5F}section{background:#F1F4F8;border-radius:10px;padding:4px 16px 12px;margin:14px 0}h2{font-size:16px;color:#1F3A5F}
 .ok{color:#1a7f37;font-weight:600}.bad{color:#cf222e;font-weight:600}li{margin:3px 0}</style></head><body>
 <h1>AI check – 3 messy sample CVs</h1><p>Each sample was written in a deliberately messy way. Check that everything below is in proper English, spelling is fixed, nonsense (like "asdfgh" and "lol") was left out, and skills are not padded.</p>
@@ -265,8 +265,8 @@ export async function switchPage(req, res) {
   const { getSettings, saveSettings, normalNumber } = await import('./settings.js');
   let st = await getSettings();
   let note = '';
-  if (req.query.set === 'on') { st = await saveSettings({ open: true }); note = '✅ CV Bot is now OPEN to everyone.'; }
-  if (req.query.set === 'off') { st = await saveSettings({ open: false }); note = '🔒 CV Bot is now in TESTING MODE: only testers can use it.'; }
+  if (req.query.set === 'on') { st = await saveSettings({ open: true }); note = '✅ CVuma is now OPEN to everyone.'; }
+  if (req.query.set === 'off') { st = await saveSettings({ open: false }); note = '🔒 CVuma is now in TESTING MODE: only testers can use it.'; }
   if (req.query.add) {
     const n = normalNumber(req.query.add);
     if (n.length < 9) note = '⚠️ That phone number looks wrong.';
@@ -277,7 +277,7 @@ export async function switchPage(req, res) {
   const k = encodeURIComponent(req.query.key);
   const show = (n) => (n.startsWith('27') ? '0' + n.slice(2, 4) + ' ' + n.slice(4, 7) + ' ' + n.slice(7) : n);
   res.set('Cache-Control', 'no-store').send(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>CV Bot – On/Off</title><style>
+<title>CVuma – On/Off</title><style>
 body{font-family:system-ui,sans-serif;margin:0;background:#F1F4F8;color:#1F2328}header{background:#1F3A5F;color:#fff;padding:18px 20px;border-bottom:4px solid #E8A317}
 header h1{margin:0;font-size:20px}main{max-width:520px;margin:0 auto;padding:16px}
 .status{border-radius:12px;padding:18px;font-size:20px;font-weight:700;text-align:center;margin-bottom:14px}
@@ -287,15 +287,15 @@ header h1{margin:0;font-size:20px}main{max-width:520px;margin:0 auto;padding:16p
 .card{background:#fff;border-radius:12px;padding:14px 16px;margin-top:16px}li{margin:6px 0}
 input{font-size:17px;padding:10px;border:1px solid #ccd;border-radius:8px;width:60%}button{font-size:17px;padding:10px 14px;border:0;border-radius:8px;background:#E8A317;font-weight:700}
 .note{background:#fff;border-left:4px solid #E8A317;padding:10px 12px;margin-bottom:12px}small{color:#5B6573}</style></head><body>
-<header><h1>CV Bot – On/Off switch</h1></header><main>
+<header><h1>CVuma – On/Off switch</h1></header><main>
 ${note ? `<div class="note">${note}</div>` : ''}
 <div class="status ${st.open ? 'on' : 'off'}">${st.open ? '🟢 OPEN to everyone' : '🔒 TESTING MODE – testers only'}</div>
 ${st.open
     ? `<a class="btn stop" href="?key=${k}&set=off">🔒 Switch to testing mode (testers only)</a>`
-    : `<a class="btn go" href="?key=${k}&set=on">🟢 Open CV Bot to everyone</a>`}
+    : `<a class="btn go" href="?key=${k}&set=on">🟢 Open CVuma to everyone</a>`}
 <div class="card"><b>Testers</b> <small>(can always use the bot, even in testing mode)</small>
 <ul>${st.testers.map((n) => `<li>${esc(show(n))} &nbsp;<a href="?key=${k}&remove=${n}">remove</a></li>`).join('') || '<li><small>No testers yet</small></li>'}</ul>
 <form method="get"><input type="hidden" name="key" value="${esc(req.query.key)}"><input name="add" placeholder="e.g. 072 123 4567" inputmode="tel"> <button>Add</button></form></div>
-<p><small>In testing mode, everyone else gets: "CV Bot isn't open to the public yet… launching very soon". DELETE always works for everyone.</small></p>
+<p><small>In testing mode, everyone else gets: "CVuma isn't open to the public yet… launching very soon". DELETE always works for everyone.</small></p>
 </main></body></html>`);
 }

@@ -94,7 +94,7 @@ const CMD = {
   help: ['help', 'menu', 'options', 'commands', 'what can you do',
     'usizo', 'siza', 'ngisize', 'ngicela usizo', 'okukhethwayo', 'uncedo', 'ncedisa', 'ndincede', 'iinketho',
     'thuso', 'nthuse', 'ke kopa thuso', 'dikgetho', 'hulp', 'help my'],
-  about: ['about', 'founder', 'who made you', 'who are you', 'who owns you', 'what is cv bot', 'about cv bot',
+  about: ['about', 'founder', 'who made you', 'who are you', 'who owns you', 'what is cv bot', 'about cv bot', 'cvuma', 'what is cvuma', 'about cvuma',
     'ungubani', 'ungubani wena', 'ubani okwenzile', 'mayelana', 'mayelana ne cv bot',
     'ungubani na', 'ngubani okwenzileyo', 'malunga', 'malunga ne cv bot',
     'o mang', 'o mang wena', 'ke mang ya o entseng', 'mabapi', 'mabapi le cv bot', 'oor', 'oor cv bot', 'wie is jy'],

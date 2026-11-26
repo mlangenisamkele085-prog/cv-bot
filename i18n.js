@@ -43,12 +43,12 @@ const S = {
     rewardPrice: "yours costs *R{invited}* too",
     rewardCredit: "you get *R{credit} off* your next payment",
     rewardDone: "you've already earned your reward 🎉",
-    shareForward: "📄 *Need a CV?* I made mine on WhatsApp with CV Bot. It's quick, and you can answer in English, isiZulu, isiXhosa or Sesotho.\nTap here to start and pay *R{invited}* instead of R{full}:\n👉 {link}",
+    shareForward: "📄 *Need a CV?* I made mine on WhatsApp with CVuma. It's quick, and you can answer in English, isiZulu, isiXhosa or Sesotho.\nTap here to start and pay *R{invited}* instead of R{full}:\n👉 {link}",
     shareTip: "💸 Pay *R{invited}* instead of R{full}: reply *SHARE* and invite {needed} friends.",
     refProgress: "✅ *{friend}* finished their CV using your link! That's *{count} of {needed}* friends.",
     refUnlocked: "🎉 {needed} friends have paid with your link, so *your CV now costs R{invited}*! Reply *CV* to get it.",
     refCredit: "🎉 {needed} friends have paid with your link! You've earned *R{credit} off* your next payment (like your renewal after 30 days).",
-    closed: "🚧 *CV Bot* isn't open to the public yet. We're busy testing and will launch very soon. Thank you for your patience!",
+    closed: "🚧 *CVuma* isn't open to the public yet. We're busy testing and will launch very soon. Thank you for your patience!",
     editMore: "✅ Saved. Anything else to change? Reply with a number:\n{list}\n\nReply *DONE* when you're finished, and I'll make your updated CV.",
     newPerson: "This looks like a CV for a *different person*. Your payment covers one person's CV. If you continue, this becomes a new CV and costs *R{price}*.\nReply *YES* to continue, or *CANCEL* to keep your CV as it is.",
     expired: "Your *30 days* of free changes have ended. To edit your CV, make a version for another job or write cover letters, pay *R{price}* for another 30 days.",
@@ -80,7 +80,7 @@ const S = {
     jobTip: '💡 Applying for a *different kind of job*? Reply *JOB* any time and I\'ll make a version of your CV for that job. No need to answer everything again.',
     rewriting: '⏳ Rewriting your CV for this job…',
     welcome:
-      "👋 Hi! I'm *CV Bot*. I'll ask you a few short questions and turn your answers into a professional CV (PDF).\n\n" +
+      "👋 Hi! I'm *CVuma*. I'll ask you a few short questions and turn your answers into a professional CV (PDF).\n\n" +
       'It takes about 5–10 minutes. Just type your answers in your own words.\n\n' +
       '🔒 Your details are only used to make your CV. They are deleted automatically after 6 months, or reply *DELETE* at any time to erase everything.\n\n' +
       'Reply *YES* to start.',
@@ -147,12 +147,12 @@ const S = {
     deleted: '🗑️ All your details and your CV have been deleted. Send *HI* any time to start again.',
     help:
       'Commands:\n*RESTART* – start your CV again\n*DELETE* – erase all your data\n*CV* – get your CV link again\n*EDIT* – change an answer on your CV\n*LETTER* – write a cover letter for a job\n*SHARE* – invite friends and pay less\n*JOB* – make a version of your CV for a different job\n' +
-      '*LANGUAGE* – change language\n*ABOUT* – who made CV Bot\n*HELP* – this message',
+      '*LANGUAGE* – change language\n*ABOUT* – who made CVuma\n*HELP* – this message',
     about:
-      'ℹ️ *CV Bot* was founded by *{founder}* to help South African job seekers get a professional CV quickly and affordably, straight from WhatsApp.',
+      'ℹ️ *CVuma* was founded by *{founder}* to help South African job seekers get a professional CV quickly and affordably, straight from WhatsApp.',
     doneAgain: 'Your CV is ready, {name}.',
     ready: '✨ Your CV is ready, {name}!',
-    footer: '_CV Bot – founded by {founder}_',
+    footer: '_CVuma – founded by {founder}_',
     payHere:
       'To download your PDF CV, pay *R{price}* here:\n{link}\n\n' +
       'Pay with card, Instant EFT or SnapScan. Your CV will be sent here as soon as payment goes through.',
@@ -170,12 +170,12 @@ const S = {
     rewardPrice: "eyakho nayo izobiza u-*R{invited}*",
     rewardCredit: "uthola *u-R{credit} ophungulweni* enkokhelweni yakho elandelayo",
     rewardDone: "usuwutholile umklomelo wakho 🎉",
-    shareForward: "📄 *Udinga i-CV?* Eyami ngiyenze ku-WhatsApp nge-CV Bot. Kuyashesha, futhi ungaphendula ngesiNgisi, isiZulu, isiXhosa noma isiSuthu.\nThepha lapha ukuze uqale futhi ukhokhe u-*R{invited}* esikhundleni sika-R{full}:\n👉 {link}",
+    shareForward: "📄 *Udinga i-CV?* Eyami ngiyenze ku-WhatsApp nge-CVuma. Kuyashesha, futhi ungaphendula ngesiNgisi, isiZulu, isiXhosa noma isiSuthu.\nThepha lapha ukuze uqale futhi ukhokhe u-*R{invited}* esikhundleni sika-R{full}:\n👉 {link}",
     shareTip: "💸 Khokha u-*R{invited}* esikhundleni sika-R{full}: phendula ngo-*SHARE* bese umema abangani abangu-{needed}.",
     refProgress: "✅ U-*{friend}* uqede i-CV yakhe esebenzisa isixhumanisi sakho! Lokho kungabangani abangu-*{count} kwabangu-{needed}*.",
     refUnlocked: "🎉 Abangani abangu-{needed} sebekhokhile ngesixhumanisi sakho, ngakho *i-CV yakho manje ibiza u-R{invited}*! Phendula ngo-*CV* ukuze uyithole.",
     refCredit: "🎉 Abangani abangu-{needed} sebekhokhile ngesixhumanisi sakho! Uthole *u-R{credit} ophungulweni* enkokhelweni yakho elandelayo (njengokuvuselela emva kwezinsuku ezingu-30).",
-    closed: "🚧 I-*CV Bot* ayikavulelwa umphakathi okwamanje. Sisahlola futhi sizovula maduze. Siyabonga ngokubekezela kwakho!",
+    closed: "🚧 I-*CVuma* ayikavulelwa umphakathi okwamanje. Sisahlola futhi sizovula maduze. Siyabonga ngokubekezela kwakho!",
     editMore: "✅ Kugciniwe. Kukhona okunye ofuna ukukushintsha? Phendula ngenombolo:\n{list}\n\nPhendula ngo-*DONE* uma usuqedile, ngizokwenzela i-CV yakho entsha.",
     newPerson: "Lokhu kubukeka njenge-CV *yomunye umuntu*. Inkokhelo yakho ingeye-CV yomuntu oyedwa. Uma uqhubeka, lokhu kuzoba yi-CV entsha futhi kubiza *R{price}*.\nPhendula ngo-*YEBO* ukuze uqhubeke, noma *CANCEL* ukuze i-CV yakho ihlale injalo.",
     expired: "Izinsuku zakho ezingu-*30* zezinguquko zamahhala seziphelile. Ukuze ushintshe i-CV yakho, wenze inguqulo yomunye umsebenzi noma ubhale izincwadi zesicelo, khokha u-*R{price}* ukuze uthole ezinye izinsuku ezingu-30.",
@@ -207,7 +207,7 @@ const S = {
     jobTip: '💡 Ufaka isicelo *somsebenzi ohlukile*? Phendula ngo-*JOB* noma nini, ngizokwenzela i-CV efanele lowo msebenzi. Awudingi ukuphendula yonke imibuzo futhi.',
     rewriting: '⏳ Ngibhala kabusha i-CV yakho yalo msebenzi…',
     welcome:
-      '👋 Sawubona! NginguCV Bot. Ngizokubuza imibuzo emifushane bese ngiguqula izimpendulo zakho zibe yi-CV esezingeni (PDF).\n\n' +
+      '👋 Sawubona! NginguCVuma. Ngizokubuza imibuzo emifushane bese ngiguqula izimpendulo zakho zibe yi-CV esezingeni (PDF).\n\n' +
       'Kuthatha cishe imizuzu emi-5 kuya kwe-10. Vele ubhale izimpendulo zakho ngamazwi akho.\n\n' +
       '🔒 Imininingwane yakho isetshenziselwa ukwenza i-CV yakho kuphela. Isuswa ngokuzenzakalelayo emva kwezinyanga eziyi-6, noma phendula ngo-*DELETE* noma nini ukuze kususwe konke.\n\n' +
       '📄 I-CV yakho izobhalwa ngesiNgisi, ngoba abaqashi bayidinga kanjalo.\n\n' +
@@ -276,12 +276,12 @@ const S = {
     deleted: '🗑️ Yonke imininingwane yakho ne-CV yakho kususiwe. Thumela u-*HI* noma nini ukuze uqale futhi.',
     help:
       'Imiyalo:\n*RESTART* – qala i-CV yakho kabusha\n*DELETE* – susa yonke imininingwane yakho\n*CV* – thola isixhumanisi se-CV yakho futhi\n*EDIT* – shintsha impendulo ku-CV yakho\n*LETTER* – bhala incwadi yesicelo yomsebenzi\n*SHARE* – mema abangani ukhokhe kancane\n*JOB* – yenza i-CV yomunye umsebenzi\n' +
-      '*LANGUAGE* – shintsha ulimi\n*ABOUT* – ubani owenza i-CV Bot\n*HELP* – lo myalezo',
+      '*LANGUAGE* – shintsha ulimi\n*ABOUT* – ubani owenza i-CVuma\n*HELP* – lo myalezo',
     about:
-      'ℹ️ I-*CV Bot* yasungulwa ngu-*{founder}* ukusiza abafuna umsebenzi eNingizimu Afrika bathole i-CV esezingeni ngokushesha nangentengo ephansi, ngqo ku-WhatsApp.',
+      'ℹ️ I-*CVuma* yasungulwa ngu-*{founder}* ukusiza abafuna umsebenzi eNingizimu Afrika bathole i-CV esezingeni ngokushesha nangentengo ephansi, ngqo ku-WhatsApp.',
     doneAgain: 'I-CV yakho isilungile, {name}.',
     ready: '✨ I-CV yakho isilungile, {name}! Nasi isifinyezo sayo (ngesiNgisi):',
-    footer: '_CV Bot – yasungulwa ngu-{founder}_',
+    footer: '_CVuma – yasungulwa ngu-{founder}_',
     payHere:
       'Ukuze udawunilode i-CV yakho ye-PDF, khokha u-*R{price}* lapha:\n{link}\n\n' +
       'Khokha ngekhadi, nge-Instant EFT noma nge-SnapScan. I-CV yakho izothunyelwa lapha ngokushesha uma inkokhelo isiphumelele.',
@@ -299,12 +299,12 @@ const S = {
     rewardPrice: "eyakho nayo iza kuxabisa *R{invited}*",
     rewardCredit: "ufumana *isaphulelo se-R{credit}* kwintlawulo yakho elandelayo",
     rewardDone: "sele uyifumene imbasa yakho 🎉",
-    shareForward: "📄 *Ufuna i-CV?* Eyam ndiyenze kwi-WhatsApp nge-CV Bot. Iyakhawuleza, kwaye ungaphendula ngesiNgesi, isiZulu, isiXhosa okanye isiSuthu.\nCofa apha ukuze uqale kwaye uhlawule *R{invited}* endaweni ye-R{full}:\n👉 {link}",
+    shareForward: "📄 *Ufuna i-CV?* Eyam ndiyenze kwi-WhatsApp nge-CVuma. Iyakhawuleza, kwaye ungaphendula ngesiNgesi, isiZulu, isiXhosa okanye isiSuthu.\nCofa apha ukuze uqale kwaye uhlawule *R{invited}* endaweni ye-R{full}:\n👉 {link}",
     shareTip: "💸 Hlawula *R{invited}* endaweni ye-R{full}: phendula ngo-*SHARE* uze umeme abahlobo aba-{needed}.",
     refProgress: "✅ U-*{friend}* ugqibe i-CV yakhe esebenzisa ikhonkco lakho! Ngabahlobo aba-*{count} kwaba-{needed}* abo.",
     refUnlocked: "🎉 Abahlobo aba-{needed} sele behlawule ngekhonkco lakho, ngoko *i-CV yakho ngoku ixabisa iR{invited}*! Phendula ngo-*CV* ukuze uyifumane.",
     refCredit: "🎉 Abahlobo aba-{needed} sele behlawule ngekhonkco lakho! Ufumene *isaphulelo se-R{credit}* kwintlawulo yakho elandelayo (njengohlaziyo emva kweentsuku ezingama-30).",
-    closed: "🚧 I-*CV Bot* ayikavulelwa uluntu okwangoku. Sisavavanya kwaye siza kuvula kungekudala. Enkosi ngomonde wakho!",
+    closed: "🚧 I-*CVuma* ayikavulelwa uluntu okwangoku. Sisavavanya kwaye siza kuvula kungekudala. Enkosi ngomonde wakho!",
     editMore: "✅ Kugciniwe. Ikhona enye into ofuna ukuyitshintsha? Phendula ngenombolo:\n{list}\n\nPhendula ngo-*DONE* xa ugqibile, ndiza kukwenzela i-CV yakho entsha.",
     newPerson: "Oku kubonakala njenge-CV *yomnye umntu*. Intlawulo yakho yeyeCV yomntu omnye. Ukuba uyaqhubeka, oku kuza kuba yi-CV entsha kwaye kubiza *R{price}*.\nPhendula ngo-*EWE* ukuze uqhubeke, okanye *CANCEL* ukuze i-CV yakho ihlale injalo.",
     expired: "Iintsuku zakho ezingama-*30* zotshintsho lwasimahla ziphelile. Ukuze utshintshe i-CV yakho, wenze inguqulelo yomnye umsebenzi okanye ubhale iileta zesicelo, hlawula *R{price}* ukuze ufumane ezinye iintsuku ezingama-30.",
@@ -336,7 +336,7 @@ const S = {
     jobTip: '💡 Ufaka isicelo *somsebenzi owahlukileyo*? Phendula ngo-*JOB* nanini na, ndiza kukwenzela i-CV elungele loo msebenzi. Akunyanzelekanga ukuba uphendule yonke imibuzo kwakhona.',
     rewriting: '⏳ Ndibhala kwakhona i-CV yakho yalo msebenzi…',
     welcome:
-      '👋 Molo! NdinguCV Bot. Ndiza kukubuza imibuzo emifutshane ndize ndiguqule iimpendulo zakho zibe yi-CV esemgangathweni (PDF).\n\n' +
+      '👋 Molo! NdinguCVuma. Ndiza kukubuza imibuzo emifutshane ndize ndiguqule iimpendulo zakho zibe yi-CV esemgangathweni (PDF).\n\n' +
       'Kuthatha malunga nemizuzu emi-5 ukuya kwe-10. Bhala nje iimpendulo zakho ngamazwi akho.\n\n' +
       '🔒 Iinkcukacha zakho zisetyenziselwa ukwenza i-CV yakho kuphela. Zicinywa ngokuzenzekelayo emva kweenyanga ezi-6, okanye uphendule ngo-*DELETE* nangaliphi na ixesha ukuze kucinywe yonke into.\n\n' +
       '📄 I-CV yakho iza kubhalwa ngesiNgesi, kuba abaqeshi bayifuna njalo.\n\n' +
@@ -405,12 +405,12 @@ const S = {
     deleted: '🗑️ Zonke iinkcukacha zakho ne-CV yakho zicinyiwe. Thumela u-*HI* nanini na ukuze uqale kwakhona.',
     help:
       'Imiyalelo:\n*RESTART* – qala i-CV yakho kwakhona\n*DELETE* – cima zonke iinkcukacha zakho\n*CV* – fumana ikhonkco le-CV yakho kwakhona\n*EDIT* – tshintsha impendulo kwi-CV yakho\n*LETTER* – bhala ileta yesicelo yomsebenzi\n*SHARE* – mema abahlobo uhlawule kancinci\n*JOB* – yenza i-CV yomnye umsebenzi\n' +
-      '*LANGUAGE* – tshintsha ulwimi\n*ABOUT* – ngubani owenza i-CV Bot\n*HELP* – lo myalezo',
+      '*LANGUAGE* – tshintsha ulwimi\n*ABOUT* – ngubani owenza i-CVuma\n*HELP* – lo myalezo',
     about:
-      'ℹ️ I-*CV Bot* yasekwa ngu-*{founder}* ukunceda abafuna imisebenzi eMzantsi Afrika bafumane i-CV esemgangathweni ngokukhawuleza nangexabiso eliphantsi, ngqo kwi-WhatsApp.',
+      'ℹ️ I-*CVuma* yasekwa ngu-*{founder}* ukunceda abafuna imisebenzi eMzantsi Afrika bafumane i-CV esemgangathweni ngokukhawuleza nangexabiso eliphantsi, ngqo kwi-WhatsApp.',
     doneAgain: 'I-CV yakho ilungile, {name}.',
     ready: '✨ I-CV yakho ilungile, {name}! Nasi isishwankathelo sayo (ngesiNgesi):',
-    footer: '_CV Bot – yasekwa ngu-{founder}_',
+    footer: '_CVuma – yasekwa ngu-{founder}_',
     payHere:
       'Ukuze ukhuphele i-CV yakho ye-PDF, hlawula *R{price}* apha:\n{link}\n\n' +
       'Hlawula ngekhadi, nge-Instant EFT okanye nge-SnapScan. I-CV yakho iza kuthunyelwa apha nje ukuba intlawulo iphumelele.',
@@ -428,12 +428,12 @@ const S = {
     rewardPrice: "ya hao le yona e tla bitsa *R{invited}*",
     rewardCredit: "o fumana *phokotso ya R{credit}* tefong ya hao e latelang",
     rewardDone: "o se o fumane moputso wa hao 🎉",
-    shareForward: "📄 *O hloka CV?* Ya ka ke e entse ho WhatsApp ka CV Bot. E potlako, mme o ka araba ka Senyesemane, isiZulu, isiXhosa kapa Sesotho.\nTobetsa mona ho qala mme o lefe *R{invited}* sebakeng sa R{full}:\n👉 {link}",
+    shareForward: "📄 *O hloka CV?* Ya ka ke e entse ho WhatsApp ka CVuma. E potlako, mme o ka araba ka Senyesemane, isiZulu, isiXhosa kapa Sesotho.\nTobetsa mona ho qala mme o lefe *R{invited}* sebakeng sa R{full}:\n👉 {link}",
     shareTip: "💸 Lefa *R{invited}* sebakeng sa R{full}: araba ka *SHARE* mme o meme metswalle e {needed}.",
     refProgress: "✅ *{friend}* o phethile CV ya hae a sebedisa lehokela la hao! Ke metswalle e *{count} ho e {needed}*.",
     refUnlocked: "🎉 Metswalle e {needed} e lefile ka lehokela la hao, kahoo *CV ya hao jwale e bitsa R{invited}*! Araba ka *CV* ho e fumana.",
     refCredit: "🎉 Metswalle e {needed} e lefile ka lehokela la hao! O fumane *phokotso ya R{credit}* tefong ya hao e latelang (jwalo ka ntjhafatso ka mora matsatsi a 30).",
-    closed: "🚧 *CV Bot* ha e e so bulelwe setjhaba. Re ntse re e leka mme re tla e bula haufinyane. Re a leboha ka mamello ya hao!",
+    closed: "🚧 *CVuma* ha e e so bulelwe setjhaba. Re ntse re e leka mme re tla e bula haufinyane. Re a leboha ka mamello ya hao!",
     editMore: "✅ E bolokilwe. Ho na le se seng seo o batlang ho se fetola? Araba ka nomoro:\n{list}\n\nAraba ka *DONE* ha o qetile, ke tla o etsetsa CV ya hao e ntjha.",
     newPerson: "Sena se bonahala e le CV ya *motho e mong*. Tefo ya hao ke ya CV ya motho a le mong. Haeba o tswela pele, ena e tla ba CV e ntjha mme e bitsa *R{price}*.\nAraba ka *E* ho tswela pele, kapa *CANCEL* ho boloka CV ya hao kamoo e leng kateng.",
     expired: "Matsatsi a hao a *30* a diphetoho tsa mahala a fedile. Ho fetola CV ya hao, ho etsa mofuta bakeng sa mosebetsi o mong kapa ho ngola mangolo a kopo, lefa *R{price}* bakeng sa matsatsi a mang a 30.",
@@ -465,7 +465,7 @@ const S = {
     jobTip: '💡 O etsa kopo ya *mosebetsi o fapaneng*? Araba ka *JOB* nako efe kapa efe, ke tla o etsetsa CV e lokelang mosebetsi oo. Ha o hloke ho araba dipotso tsohle hape.',
     rewriting: '⏳ Ke ngola CV ya hao botjha bakeng sa mosebetsi ona…',
     welcome:
-      '👋 Dumela! Ke *CV Bot*. Ke tla o botsa dipotso tse kgutshwane, ebe ke fetola dikarabo tsa hao hore e be CV ya maemo a hodimo (PDF).\n\n' +
+      '👋 Dumela! Ke *CVuma*. Ke tla o botsa dipotso tse kgutshwane, ebe ke fetola dikarabo tsa hao hore e be CV ya maemo a hodimo (PDF).\n\n' +
       'Ho nka metsotso e ka bang 5 ho isa ho 10. Ngola feela dikarabo tsa hao ka mantswe a hao.\n\n' +
       '🔒 Dintlha tsa hao di sebediswa feela ho etsa CV ya hao. Di hlakolwa ka bo tsona ka mora dikgwedi tse 6, kapa o arabe ka *DELETE* nako efe kapa efe ho hlakola tsohle.\n\n' +
       '📄 CV ya hao e tla ngolwa ka Senyesemane, hobane bahiri ba e batla jwalo.\n\n' +
@@ -534,12 +534,12 @@ const S = {
     deleted: '🗑️ Dintlha tsohle tsa hao le CV ya hao di hlakotswe. Romela *HI* nako efe kapa efe ho qala hape.',
     help:
       'Ditaelo:\n*RESTART* – qala CV ya hao botjha\n*DELETE* – hlakola dintlha tsohle tsa hao\n*CV* – fumana lehokela la CV ya hao hape\n*EDIT* – fetola karabo ho CV ya hao\n*LETTER* – ngola lengolo la kopo la mosebetsi\n*SHARE* – mema metswalle o lefe ho fokola\n*JOB* – etsa CV bakeng sa mosebetsi o mong\n' +
-      '*LANGUAGE* – fetola puo\n*ABOUT* – ke mang ya entseng CV Bot\n*HELP* – molaetsa ona',
+      '*LANGUAGE* – fetola puo\n*ABOUT* – ke mang ya entseng CVuma\n*HELP* – molaetsa ona',
     about:
-      'ℹ️ *CV Bot* e thehilwe ke *{founder}* ho thusa batho ba batlang mosebetsi Afrika Borwa ho fumana CV ya maemo a hodimo kapele le ka theko e tlase, ka kotloloho ho WhatsApp.',
+      'ℹ️ *CVuma* e thehilwe ke *{founder}* ho thusa batho ba batlang mosebetsi Afrika Borwa ho fumana CV ya maemo a hodimo kapele le ka theko e tlase, ka kotloloho ho WhatsApp.',
     doneAgain: 'CV ya hao e se e loketse, {name}.',
     ready: '✨ CV ya hao e se e loketse, {name}! Kakaretso ya yona ke ena (ka Senyesemane):',
-    footer: '_CV Bot – e thehilwe ke {founder}_',
+    footer: '_CVuma – e thehilwe ke {founder}_',
     payHere:
       'Ho jarolla CV ya hao ya PDF, lefa *R{price}* mona:\n{link}\n\n' +
       'Lefa ka karete, Instant EFT kapa SnapScan. CV ya hao e tla romelwa mona hang ha tefo e atlehile.',

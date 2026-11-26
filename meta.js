@@ -50,7 +50,7 @@ export async function sendMeta(to, replies, session) {
             body: { text: r.menu.body.slice(0, 1024) },
             action: {
               button: r.menu.button.slice(0, 20),
-              sections: [{ title: 'CV Bot', rows: r.menu.rows.slice(0, 10).map((x) => ({ id: x.id, title: x.title.slice(0, 24), description: x.description.slice(0, 72) })) }],
+              sections: [{ title: 'CVuma', rows: r.menu.rows.slice(0, 10).map((x) => ({ id: x.id, title: x.title.slice(0, 24), description: x.description.slice(0, 72) })) }],
             },
           },
         });

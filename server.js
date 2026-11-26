@@ -169,17 +169,17 @@ app.get('/pay/cancelled', (_req, res) =>
 app.get('/privacy', (_req, res) =>
   res.send(
     page(
-      'CV Bot – Privacy Policy',
+      'CVuma – Privacy Policy',
       `<p><b>Last updated:</b> 25 November 2026</p>
-<p>CV Bot is a WhatsApp service, founded by Samkele Mlangeni, that helps job seekers in South Africa create a CV. This notice explains how we handle your personal information under the Protection of Personal Information Act (POPIA).</p>
+<p>CVuma is a WhatsApp service, founded by Samkele Mlangeni, that helps job seekers in South Africa create a CV. This notice explains how we handle your personal information under the Protection of Personal Information Act (POPIA).</p>
 <h2>Who is responsible</h2>
-<p>The responsible party and Information Officer is <b>Samkele Mlangeni</b> (CV Bot), Johannesburg, South Africa. You can reach us by phoning <b>079 522 1113</b> (normal phone calls only; WhatsApp calls to this number are not answered), or by email at <b>help.cvbot@gmail.com</b>.</p>
+<p>The responsible party and Information Officer is <b>Samkele Mlangeni</b> (CVuma), Johannesburg, South Africa. You can reach us by phoning <b>079 522 1113</b> (normal phone calls only; WhatsApp calls to this number are not answered), or by email at <b>help.cvbot@gmail.com</b>.</p>
 <h2>What we collect</h2>
 <p>Only what you send us in the chat: your name, phone number, email (optional), nationality, ID or passport number (optional), area, the job you want, schools, school subjects and qualifications, certificates and licences, work experience, skills, achievements, free-time interests, languages, driver's licence, transport and working-hours preferences, availability, and the names and contact details of references you choose to give. If you give a South African ID number, your date of birth is read from it for your CV. Please only give a reference's details if they have agreed to be your reference.</p>
 <h2>How we use it</h2>
 <p>Only to write your CV and send it back to you, and to let you update it. We do not sell your information or use it for advertising.</p>
 <h2>Who sees it</h2>
-<p>Your answers may be processed by service providers we use to run CV Bot: Meta (WhatsApp), an AI provider that helps word your CV (Anthropic), our hosting and database providers, and a payment provider if you pay. They only receive what is needed for that task. Some of these providers store data outside South Africa, with safeguards required by POPIA.</p>
+<p>Your answers may be processed by service providers we use to run CVuma: Meta (WhatsApp), an AI provider that helps word your CV (Anthropic), our hosting and database providers, and a payment provider if you pay. They only receive what is needed for that task. Some of these providers store data outside South Africa, with safeguards required by POPIA.</p>
 <h2>How long we keep it</h2>
 <p>Your details and CV are <b>automatically deleted 6 months after your last message</b>, so you can come back and update your CV in the meantime. You can also reply <b>DELETE</b> in the WhatsApp chat at any time and everything is erased straight away.</p>
 <h2>Your rights</h2>
@@ -235,7 +235,7 @@ runPurge();
 setInterval(runPurge, 24 * 60 * 60 * 1000);
 
 app.listen(config.port, () => {
-  console.log(`CV Bot running on http://localhost:${config.port}`);
+  console.log(`CVuma running on http://localhost:${config.port}`);
   console.log(`  AI:        ${config.anthropicKey ? 'Claude (' + config.anthropicModel + ')' : 'OFF – template text (set ANTHROPIC_API_KEY)'}`);
   console.log(`  WhatsApp (Meta):   ${metaEnabled() ? 'ON – webhook path /meta' : 'OFF (set META_ACCESS_TOKEN and META_PHONE_NUMBER_ID)'}`);
   console.log(`  WhatsApp (Twilio): ${whatsappEnabled() ? 'ON – webhook path /whatsapp' : 'OFF'}`);
