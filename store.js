@@ -151,3 +151,14 @@ export async function listSessions() {
   }
   return out;
 }
+
+// Find whose personal invite code this is (e.g. "THANDI7").
+export async function findByRefCode(code) {
+  for (const s of cache.values()) if (s.refCode === code) return s;
+  if (!useDb) return null;
+  const rows = await rest('GET', `?data->>refCode=eq.${enc(code)}&select=data`);
+  if (!rows?.[0]) return null;
+  const s = rows[0].data;
+  cache.set(s.userId, s);
+  return s;
+}

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { config } from './config.js';
 import { handleMessage } from './flow.js';
 import { t } from './i18n.js';
+import { priceFor, creditInviter } from './referrals.js';
 import { loadByToken, peekSession, updateSession, storageName, purgeOldSessions } from './store.js';
 import { renderPdf, renderLetterPdf } from './pdf.js';
 import { adminPage, setProfilePhoto, setProfileText, aiTestPage, switchPage } from './admin.js';
@@ -106,6 +107,9 @@ const FREE_DAYS = 30;
 async function markPaid(s) {
   // Already paid and still inside the 30 days: nothing to do. Otherwise this payment starts a new 30 days.
   if (s.paid && s.paidAt && Date.now() - new Date(s.paidAt).getTime() < FREE_DAYS * 864e5 && !s.renewing) return;
+  s.paidAmount = Number(priceFor(s)); // what they were charged (R30, R25, or less with credit)
+  s.totalPaid = (s.totalPaid || 0) + s.paidAmount;
+  if (s.credit) s.credit = 0; // a referral credit is used up by this payment
   s.paid = true;
   s.paidAt = new Date().toISOString();
   delete s.renewing;
@@ -114,6 +118,17 @@ async function markPaid(s) {
   const paidMsg = [{ text: t(s.lang, 'paid') + '\n\n' + t(s.lang, 'paid30'), pdf: true }];
   if (s.channel === 'whatsapp') await sendWhatsApp(s.userId, paidMsg, s);
   if (s.channel === 'meta') await sendMeta(s.userId.replace(/^wa:/, ''), paidMsg, s);
+  // Invite-a-friend: tell the person who invited them (may not arrive if they haven't chatted in 24h; that's fine).
+  try {
+    const r = await creditInviter(s);
+    await updateSession(s);
+    if (r) {
+      const [owner, key, vars] = r;
+      if (owner.channel === 'meta') await sendMeta(owner.userId.replace(/^wa:/, ''), [{ text: t(owner.lang, key, vars) }], owner);
+    }
+  } catch (err) {
+    console.warn('Referral update failed:', err.message);
+  }
 }
 
 // --- Mock payments (testing only) ---
@@ -133,7 +148,9 @@ app.post('/payfast/notify', async (req, res) => {
     const result = await verifyPayfastItn(req.rawBody || '');
     if (!result.ok) return console.warn('PayFast ITN rejected:', result.reason);
     const s = await loadByToken(result.token);
-    if (s) await markPaid(s);
+    if (!s) return;
+    if (Math.abs(result.amount - Number(priceFor(s))) > 0.01) return console.warn('PayFast ITN rejected: amount mismatch');
+    await markPaid(s);
   } catch (err) {
     console.error('PayFast ITN error:', err);
   }

@@ -5,6 +5,7 @@ import { polishCv, writeLetter } from './ai.js';
 import { paymentReply, payLinkReply } from './payments.js';
 import { config } from './config.js';
 import { allowedToUse } from './settings.js';
+import { priceVars, ensureCode, inviteLink, parseInvite, applyInvite } from './referrals.js';
 import { t, LANGUAGE_MENU, EDUCATION_LABELS, EDIT_LABELS, parseLanguage } from './i18n.js';
 
 const EDUCATION_LEVELS = ['Grade 9 or lower', 'Grade 10–11', 'Matric (Grade 12)', 'Certificate / N-level / TVET', 'Diploma', 'Degree'];
@@ -23,7 +24,7 @@ const clean = (text) =>
 const is = (text, ...words) => words.includes(clean(text));
 
 // HELP as a WhatsApp tap menu (the plain text list is kept for other channels).
-const MENU_ORDER = ['CV', 'EDIT', 'LETTER', 'JOB', 'LANGUAGE', 'RESTART', 'DELETE', 'ABOUT'];
+const MENU_ORDER = ['CV', 'EDIT', 'LETTER', 'JOB', 'SHARE', 'LANGUAGE', 'RESTART', 'DELETE', 'ABOUT'];
 function helpReply(L) {
   const text = t(L, 'help');
   const rows = [...text.matchAll(/^\*(\w+)\* – (.+)$/gm)]
@@ -95,6 +96,9 @@ const CMD = {
   done: ['done', 'finish', 'finished', 'ready', 'complete', 'thats all',
     'qedile', 'ngiqedile', 'sengiqedile', 'kuphelile', 'gqibile', 'ndigqibile', 'sendigqibile', 'kugqityiwe',
     'qetile', 'ke qetile', 'ke feditse', 'ho phethehile', 'klaar', 'ek is klaar'],
+  share: ['share', 'invite', 'invite friends', 'refer', 'my link', 'referral', 'discount',
+    'abelana', 'yabelana', 'mema', 'mema abangani', 'isixhumanisi sami', 'mema abahlobo', 'ikhonkco lam', 'isaphulelo',
+    'arolelana', 'mema metswalle', 'lehokela la ka', 'phokotso', 'deel', 'nooi', 'afslag'],
   cancel: ['cancel', 'back', 'go back', 'stop', 'never mind',
     'khansela', 'yeka', 'musa', 'buyela emuva', 'rhoxisa', 'yeka', 'buyela umva', 'hlakola taelo', 'emisa', 'kgutlela morao', 'kanselleer', 'terug'],
 };
@@ -154,7 +158,7 @@ function changeWindow(s) {
 }
 function expiredReply(s) {
   s.renewing = true; // the next payment starts a fresh 30 days
-  return [{ text: t(lang(s), 'expired', { price: config.price }) }, ...payLinkReply(s)];
+  return [{ text: t(lang(s), 'expired', { price: priceVars(s).price }) }, ...payLinkReply(s)];
 }
 // Same person? Small spelling fixes are fine ("Nkozi" -> "Nkosi"); a different person is not.
 function lev(a, b) {
@@ -206,8 +210,35 @@ export async function handleMessage(userId, rawText, { channel = 'web' } = {}) {
 
   // Testing mode: while the bot is switched off, only testers can use it (DELETE above always works).
   if (!(await allowedToUse(userId))) return [{ text: t(L, 'closed') }];
+
+  // Someone tapped a friend's invite link ("HI THANDI7") before starting.
+  const code = config.referrals && ['start', 'language'].includes(s.step) && !s.data?.name ? parseInvite(text) : null;
+  if (code) {
+    const inviter = await applyInvite(s, code);
+    s.step = 'language';
+    await updateSession(s);
+    const v = priceVars(s);
+    const hello = inviter ? `🎉 Welcome! You were invited by *${inviter}*, so your CV costs *R${v.invited}* instead of R${v.full}.\n\n` : '';
+    return [{ text: hello + LANGUAGE_MENU }];
+  }
+
+  // SHARE: personal invite link to forward, plus progress.
+  if (cmd('share', text)) {
+    if (!config.referrals) return [helpReply(L)];
+    await ensureCode(s);
+    await updateSession(s);
+    const v = priceVars(s);
+    const reward = (s.referralsPaid || 0) >= config.prices.needed ? t(L, 'rewardDone') : s.paid ? t(L, 'rewardCredit', v) : t(L, 'rewardPrice', v);
+    return [
+      { text: t(L, 'shareIntro', { ...v, reward, count: Math.min(s.referralsPaid || 0, v.needed) }) },
+      { text: t(L, 'shareForward', { ...v, link: inviteLink(s) }) },
+    ];
+  }
   if (isRestart(text)) {
+    // A fresh CV, but keep the invite code, friends count and any credit (so shared links keep working).
+    const keep = Object.fromEntries(['refCode', 'referralsPaid', 'credit', 'rewardAsCredit', 'referredBy', 'referralCounted', 'lang'].filter((k) => s[k] !== undefined).map((k) => [k, s[k]]));
     s = await resetSession(userId);
+    Object.assign(s, keep);
     s.channel = channel;
     s.step = 'language';
     await updateSession(s);
@@ -714,7 +745,8 @@ async function finish(s) {
     `*Skills:* ${cv.skills.slice(0, 6).join(', ')}\n\n` +
     t(L, 'jobTip') + '\n' +
     t(L, 'editTip') + '\n' +
-    t(L, 'letterTip') + '\n\n' +
+    t(L, 'letterTip') + '\n' +
+    (config.referrals && !s.paid && !s.referredBy ? t(L, 'shareTip', priceVars(s)) + '\n' : '') + '\n' +
     t(L, 'footer', { founder: FOUNDER });
 
   const replies = [{ text: preview }, ...paymentReply(s)];

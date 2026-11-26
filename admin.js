@@ -54,7 +54,9 @@ export async function adminPage(req, res) {
     active24: all.filter((s) => since(s.updatedAt, 1)).length,
   };
   stat.rate = stat.users ? Math.round((stat.cvs / stat.users) * 100) : 0;
-  stat.revenue = (stat.paid * Number(config.price)).toFixed(2);
+  stat.revenue = all.reduce((n, s) => n + (s.totalPaid || (s.paid ? Number(config.price) : 0)), 0).toFixed(2);
+  stat.invited = all.filter((s) => s.referredBy).length;
+  stat.invitedPaid = all.filter((s) => s.referralCounted).length;
 
   const count = (list, f) => list.reduce((m, s) => ((m[f(s)] = (m[f(s)] || 0) + 1), m), {});
   const byLang = count(all, (s) => LANG[s.lang] || 'Not chosen yet');
@@ -85,6 +87,7 @@ ${card('CVs finished', stat.cvs, `+${stat.cvsToday} today · +${stat.cvs7} this 
 ${card('Finish rate', stat.rate + '%', 'of people who started')}
 ${card('Paid', stat.paid, `R${stat.revenue}${config.paymentMode === 'mock' ? ' (test payments)' : ''}`)}
 ${card('Cover letters', stat.letters)}
+${card('Joined via a friend', stat.invited, `${stat.invitedPaid} of them paid`)}
 ${card('Extra job versions', stat.versions)}
 ${card('Active last 24h', stat.active24)}
 </div>

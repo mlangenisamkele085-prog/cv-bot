@@ -6,6 +6,7 @@
 import crypto from 'node:crypto';
 import { config } from './config.js';
 import { t } from './i18n.js';
+import { priceFor, priceVars } from './referrals.js';
 
 export function pdfUrl(s) {
   return `${config.baseUrl}/cv/${s.token}.pdf`;
@@ -18,7 +19,7 @@ export function letterUrl(s) {
 // Just the payment link message (used for renewals after 30 days, and for a CV for a new person).
 export function payLinkReply(s) {
   const link = config.paymentMode === 'payfast' ? payfastUrl(s) : `${config.baseUrl}/pay/mock/${s.token}`;
-  return [{ text: t(s.lang, 'payHere', { price: config.price, link }) }];
+  return [{ text: t(s.lang, 'payHere', { price: priceVars(s).price, link }) }];
 }
 
 export function paymentReply(s) {
@@ -28,9 +29,9 @@ export function paymentReply(s) {
     return [{ text: t(s.lang, 'hereCv'), pdf: true }];
   }
   const link = config.paymentMode === 'payfast' ? payfastUrl(s) : `${config.baseUrl}/pay/mock/${s.token}`;
-  return [
-    { text: t(s.lang, 'payHere', { price: config.price, link }) },
-  ];
+  const v = priceVars(s);
+  const tip = config.referrals && Number(priceFor(s)) >= config.prices.full ? '\n\n' + t(s.lang, 'shareTip', v) : '';
+  return [{ text: t(s.lang, 'payHere', { price: v.price, link }) + tip }];
 }
 
 // --- PayFast ---------------------------------------------------------------
@@ -62,7 +63,7 @@ function payfastUrl(s) {
     ['cancel_url', `${config.baseUrl}/pay/cancelled`],
     ['notify_url', `${config.baseUrl}/payfast/notify`],
     ['m_payment_id', s.token],
-    ['amount', config.price],
+    ['amount', priceFor(s)],
     ['item_name', 'Professional CV (PDF)'],
   ].filter(([, v]) => v !== '');
   const sig = signature(pairs, config.payfast.passphrase);
@@ -78,9 +79,6 @@ export async function verifyPayfastItn(rawBody) {
   const expected = signature(pairs, config.payfast.passphrase);
   if (expected !== params.get('signature')) return { ok: false, reason: 'bad signature' };
 
-  if (Math.abs(Number(params.get('amount_gross')) - Number(config.price)) > 0.01) {
-    return { ok: false, reason: 'amount mismatch' };
-  }
   if (params.get('payment_status') !== 'COMPLETE') return { ok: false, reason: 'not complete' };
 
   // Ask PayFast to confirm the notification is genuine.
@@ -93,5 +91,6 @@ export async function verifyPayfastItn(rawBody) {
   const verdict = (await res.text()).trim();
   if (verdict !== 'VALID') return { ok: false, reason: 'PayFast validate: ' + verdict };
 
-  return { ok: true, token: params.get('m_payment_id') };
+  // The amount is checked against this person's own price (R30 or R25) by the server.
+  return { ok: true, token: params.get('m_payment_id'), amount: Number(params.get('amount_gross')) };
 }

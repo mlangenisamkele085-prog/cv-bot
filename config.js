@@ -33,7 +33,15 @@ export const config = {
   },
 
   paymentMode: (env.PAYMENT_MODE || 'mock').toLowerCase(), // free | mock | payfast
-  price: Number(env.CV_PRICE || 25).toFixed(2),
+  // Prices (change on Render without new code). REFERRALS=off turns the invite-a-friend discount off.
+  prices: {
+    full: Number(env.PRICE_FULL || 30), // normal price
+    invited: Number(env.PRICE_INVITED || 25), // price via a friend's link, or after enough friends paid
+    needed: Number(env.REFERRALS_NEEDED || 2), // paying friends needed for the discount
+  },
+  referrals: (env.REFERRALS || 'on').toLowerCase() !== 'off',
+  botNumber: (env.BOT_WA_NUMBER || '27795221113').replace(/\D/g, ''), // used in invite links
+  price: Number(env.PRICE_FULL || 30).toFixed(2), // normal price, formatted
   adminKey: env.ADMIN_KEY || '', // password for the /admin stats page (page is off until this is set)
 
   payfast: {
