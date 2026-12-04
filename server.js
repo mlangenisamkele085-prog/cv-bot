@@ -6,7 +6,7 @@ import { handleMessage } from './flow.js';
 import { t } from './i18n.js';
 import { priceFor, creditInviter } from './referrals.js';
 import { loadByToken, peekSession, updateSession, storageName, purgeOldSessions, listSessions } from './store.js';
-import { bump, seedTotals } from './settings.js';
+import { bump, seedTotals, getSettings } from './settings.js';
 import { renderPdf, renderLetterPdf } from './pdf.js';
 import { adminPage, setProfilePhoto, setProfileText, aiTestPage, switchPage } from './admin.js';
 import { pdfUrl, verifyPayfastItn } from './payments.js';
@@ -166,6 +166,11 @@ app.get('/pay/cancelled', (_req, res) =>
 );
 
 // Public privacy policy (Meta requires one before the app can be published).
+// Keep-alive: touches the database so Supabase's free plan doesn't pause it.
+app.get('/health', async (_req, res) => {
+  try { await getSettings(); res.send('ok'); } catch (e) { res.status(500).send('db error'); }
+});
+
 app.get('/privacy', (_req, res) =>
   res.send(
     page(
