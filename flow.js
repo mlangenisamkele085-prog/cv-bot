@@ -48,9 +48,12 @@ const isNoneAnswer = (t) => {
 };
 // Questions where people type their own words (the leading "yes" is removed there).
 const FREE_TEXT_STEPS = new Set(['email', 'nationality', 'nationalityOther', 'idNumber', 'idOther', 'location', 'target', 'eduSchool', 'eduSchoolNext',
-  'subjects', 'expRole', 'expRoleNext', 'expWhere', 'expDuties', 'skills', 'achievements', 'certificates', 'interests', 'languages',
+  'subjects', 'expRole', 'expRoleNext', 'expWhere', 'expWhen', 'eduProgress', 'expDuties', 'skills', 'achievements', 'certificates', 'interests', 'languages',
   'licence', 'availability', 'references', 'jobTarget', 'letterJob', 'letterAd']);
-const OPTIONAL_STEPS = new Set(['email', 'idNumber', 'idOther', 'subjects', 'achievements', 'certificates', 'interests', 'references']);
+const STILL_STUDYING = /\b(still|studying|current|currently|present|now)\b|ngisafunda|ngisa|ndisafunda|ndisa|sa ntse|ke sa/i;
+// A work period mentions a year, a month, or "still/now" in any of the 4 languages.
+const HAS_DATE = /\b(19|20)\d\d\b|\b\d{1,2}\s*(months?|years?|weeks?|yrs?)\b|\b(jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\b|\b(still|present|current|now)\b|ngisasebenza|ndisasebenza|sa ntse|manje|ngoku|hona joale|izinyanga|iinyanga|dikgwedi|unyaka|selemo|years?/i;
+const OPTIONAL_STEPS = new Set(['expWhen', 'eduProgress', 'email', 'idNumber', 'idOther', 'subjects', 'achievements', 'certificates', 'interests', 'references']);
 
 // "no" as a word only (in menus, "2" is a menu number, not "no")
 const isNoWord = (t) => is(t, 'no', 'n', 'cha', 'hayi', 'tjhe', 'che', 'aowa', 'nee');
@@ -601,11 +604,23 @@ async function step(s, text, channel) {
         if (b) return b;
       }
       d.education.push(text);
+      if (STILL_STUDYING.test(text) && !/\b(19|20)\d\d\b/.test(text)) return ask('eduProgress');
       if (d.education.length >= MAX_SCHOOLS) {
         const r = await ask(needsSubjects(d) ? 'subjects' : 'expAsk');
         return [{ text: t(L, 'maxSchools', { n: MAX_SCHOOLS }) }, ...r];
       }
       return ask('eduMore');
+
+    case 'eduProgress': {
+      const b = bad({ optional: true, max: 200 });
+      if (b) return b;
+      if (!isSkip(text)) d.education[d.education.length - 1] += ` (expected finish / results so far: ${text})`;
+      if (d.education.length >= MAX_SCHOOLS) {
+        const r = await ask(needsSubjects(d) ? 'subjects' : 'expAsk');
+        return [{ text: t(L, 'maxSchools', { n: MAX_SCHOOLS }) }, ...r];
+      }
+      return ask('eduMore');
+    }
 
     case 'eduMore':
       if (isYes(text)) return ask('eduSchoolNext');
@@ -637,6 +652,15 @@ async function step(s, text, channel) {
       if (b) return b;
       s.draftJob ||= { role: '' };
       s.draftJob.where = text;
+      if (!HAS_DATE.test(text)) return ask('expWhen');
+      return ask('expDuties');
+    }
+
+    case 'expWhen': {
+      const b = bad({ optional: true, max: 120 });
+      if (b) return b;
+      s.draftJob ||= { role: '', where: '' };
+      if (!isSkip(text)) s.draftJob.where += `, ${text}`;
       return ask('expDuties');
     }
 

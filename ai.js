@@ -21,7 +21,7 @@ Spelling and nonsense:
 - Fix every spelling, grammar and capitalisation mistake in what you write.
 - Proper names: correct obvious misspellings of well-known South African companies, places, schools, colleges and
   qualifications (e.g. "shop rite" -> "Shoprite", "pick and pay" / "pnp" -> "Pick n Pay", "joburg" -> "Johannesburg",
-  "matrick" -> "Matric", "unisa" -> "UNISA", "tvet colege" -> "TVET College"). If you are not sure what a name is meant
+  "matrick" -> "Matric", "meyertorn" -> "Meyerton", "vereening" -> "Vereeniging", "unisa" -> "UNISA", "tvet colege" -> "TVET College"). If you are not sure what a name is meant
   to be, keep it exactly as the person wrote it (just fix capitalisation). Never change people's names.
 - If an answer is clearly nonsense, a joke, or doesn't answer the question (random letters, "lol", "idk", emojis),
   leave it out of the CV instead of guessing. Never write a field you had to make up.
@@ -29,7 +29,9 @@ Spelling and nonsense:
 Style:
 - Formal, confident, professional tone. No slang, no "I", "me" or "my", no exclamation marks.
 - Summary: 3 well-written sentences aimed at the target job. Mention relevant experience, strengths and work ethic
-  using only facts the person gave.
+  using only facts the person gave. Open with the person's strongest point for the target: their current studies or
+  qualification in that field, or their most relevant job. A Matric certificate is only worth leading with if it is
+  their highest qualification and nothing else is more relevant. Do not list every hobby or sport in the summary.
 - Job titles: proper professional titles with capital letters (e.g. "was on the till" -> "Cashier").
 - Duties: 2–4 bullet points per job. Each is one complete, professional sentence that starts with a strong past-tense
   action verb (e.g. "Processed cash and card payments accurately at the till." not "i was doing the till").
@@ -41,12 +43,19 @@ Style:
   4–8 in total (fewer is fine if they gave few). Do NOT pad the list with generic soft skills ("Communication",
   "Problem solving", "Time management", "Attention to detail", "Adaptability") unless the person said them.
   Merge near-duplicates ("Cash handling" and "Handling money" -> one). Short phrases with capital letters.
-- Achievements: one formal sentence each, max 4.
+  Prefer specific skills over vague ones: if they named concrete tools or languages (e.g. "JavaScript", "Excel",
+  "Python"), list those instead of a vague label like "Computer literacy". When a target job is given, leave out
+  skills that have nothing to do with it (e.g. "Plumbing" or "Weightlifting" on an IT CV); keep them only for a
+  GENERAL CV or a job where they matter. Sports and fitness belong under interests, not skills.
+- Achievements: one formal sentence each, max 4. Put the most impressive and most relevant first (academic results
+  such as distinctions or averages before sport).
 - Certificates: proper formal names, one per item, max 6 (e.g. "psira c" -> "PSIRA Grade C Security Officer",
   "forklift" -> "Forklift Operator Licence", "first aid" -> "First Aid Level 1" only if they said the level).
   Add the issuer or year in brackets only if they gave it. Do not list the driver's licence here.
 - School subjects: if given, one tidy line with proper subject names and any marks they gave, e.g.
   "Mathematics (55%), English Home Language (68%), Accounting, Life Sciences". Otherwise "".
+- Interests: if they named a real project (e.g. an app they built), describe that project specifically instead of a
+  vague line like "developing software".
 - Interests: max 3 short lines, each written to show a quality an employer values (e.g. "church choir" ->
   "Member of a church choir, demonstrating commitment and teamwork"). Leave out anything vague ("reading",
   "socialising"), anything about political or religious beliefs (a church activity is fine, a statement of belief is
@@ -68,7 +77,9 @@ Honesty:
 - Piece jobs, informal work and volunteering are real experience; present them with dignity.
 - Education: one entry per school or college the person listed, most recent first. Split each into institution,
   qualification (what they studied or grade passed, e.g. "National Senior Certificate (Matric)") and year. If they are
-  still studying there, set year to "Currently studying". Leave a field "" if they didn't say it.
+  still studying there, set year to "Currently studying", or "Expected YYYY" if they gave a finishing year. Any
+  results they gave for that study (e.g. "8 distinctions, 86% average") go into the qualification line in brackets,
+  e.g. "Diploma in Software Development (Year 1: 8 distinctions, 86% average)". Leave a field "" if they didn't say it.
 
 Always answer by calling the write_cv tool.`;
 

@@ -38,6 +38,18 @@ export async function renderPdf(cv) {
   return result.buffer;
 }
 
+// If the chosen "highest" level is still being studied, show the highest FINISHED one instead,
+// e.g. "Matric (NSC) – Diploma in progress", so readers don't think the person has graduated.
+const inProgress = (y) => /studying|present|current|expected|progress/i.test(y || '');
+function highestLabel(level, schools) {
+  const lv = String(level || '').toLowerCase().split(/[\s(/]/)[0];
+  const open = schools.find((e) => inProgress(e.year) && lv && (e.qualification || '').toLowerCase().includes(lv));
+  if (!open) return level;
+  const done = schools.find((e) => !inProgress(e.year) && (e.qualification || e.institution));
+  const doneName = done ? (done.qualification || '').replace(/\s*\(.*\)\s*$/, '') || 'Matric' : '';
+  return doneName ? `${doneName} – ${level} in progress` : `${level} (in progress)`;
+}
+
 let S = 1; // current scale for fonts and spacing
 const z = (n) => n * S;
 
@@ -148,7 +160,7 @@ function render(cv, scale) {
     my = mainHeading(doc, 'Education', my);
     if (edu.level) {
       doc.font('Helvetica').fontSize(z(9)).fillColor(MUTED).text('HIGHEST QUALIFICATION:  ', MAIN_X, my, { continued: true, characterSpacing: 0.5 });
-      doc.font('Helvetica-Bold').fontSize(z(9.5)).fillColor(TEXT).text(edu.level, { characterSpacing: 0 });
+      doc.font('Helvetica-Bold').fontSize(z(9.5)).fillColor(TEXT).text(highestLabel(edu.level, schools), { characterSpacing: 0 });
       my = doc.y + z(6);
     }
     schools.forEach((e, i) => {
